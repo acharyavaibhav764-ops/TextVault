@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextVault — Chunk &amp; Deduplication Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 0L22.2 13.8L36 18L22.2 22.2L18 36L13.8 22.2L0 18L13.8 13.8L18 0Z" fill="#191A23"/>
+        </svg>
+        <span class="brand-name">TextVault</span>
+        <span class="brand-tag">C11 + POSIX</span>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="docs" role="tab" aria-selected="true">Documents &amp; Map</button>
+        <button class="tab-btn" data-tab="chunks" role="tab" aria-selected="false">All Chunks</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <span class="acid-badge">CONTENT-AWARE DEDUPLICATION</span>
+        <h1>See how your text maps into shared chunks.</h1>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card stat-acid">
+          <div class="stat-label">Space Saved</div>
+          <div class="stat-value" id="stat-saved">N/A</div>
+        </div>
+        <div class="stat-card stat-dark">
+          <div class="stat-label">Number of Chunks</div>
+          <div class="stat-value" id="stat-chunks">0</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <!-- Tab 1: Documents & Map -->
+    <section id="tab-docs" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Upload Document</h2>
+            <span class="pill-mini">Single Upload</span>
+          </div>
+          <form id="form-upload" class="form-col">
+            <label class="file-drop" for="upload-file">
+              <input type="file" id="upload-file" required>
+              <span id="file-label">Choose a text file to chunk &amp; deduplicate...</span>
+            </label>
+            <div class="form-row">
+              <input type="text" id="upload-name" placeholder="Document name (e.g. notes.txt)" maxlength="128" required>
+              <button type="submit" class="btn btn-green">Upload ↗</button>
+            </div>
+          </form>
+          <div id="upload-msg" class="info-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Uploaded Documents</h2>
+            <span class="pill-mini" id="doc-count-pill">0 docs</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Size</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="docs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <section id="map-card" class="card hidden">
+        <div class="card-header">
+          <h2 id="map-title">Chunk Mapping</h2>
+          <div class="legend">
+            <span class="leg-item"><i class="dot green"></i>Shared (reused)</span>
+            <span class="leg-item"><i class="dot amber"></i>Unique</span>
+          </div>
+        </div>
+        <div id="svg-map-wrap" class="svg-wrap"></div>
+        <div id="chunk-inspector" class="info-box hidden"></div>
+      </section>
+    </section>
+
+    <!-- Tab 2: All Chunks -->
+    <section id="tab-chunks" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>All Physical Chunks</h2>
+            <p class="card-sub">Every deduplicated chunk stored in <code>chunks.dat</code>. Click a live chunk to preview its bytes.</p>
+          </div>
+          <div class="form-row">
+            <select id="chunk-filter" class="select-input">
+              <option value="all">All chunks</option>
+              <option value="live">Live only</option>
+              <option value="dead">Reclaimable only</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="btn-reclaim">Reclaim Space</button>
+          </div>
+        </div>
+
+        <div id="reclaim-msg" class="info-box hidden"></div>
+
+        <div class="table-wrap table-tall">
+          <table>
+            <thead>
+              <tr>
+                <th>Chunk ID</th>
+                <th>Length</th>
+                <th>Refs</th>
+                <th>Status</th>
+                <th>SHA-256</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="all-chunks-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="all-chunk-preview" class="info-box hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

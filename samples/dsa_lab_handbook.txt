@@ -1,0 +1,14 @@
+=== DSA & Systems Integration Handbook ===
+
+Part A: Aho-Corasick Multi-Pattern Matching
+The Aho-Corasick automaton builds a prefix trie over all eligible stored chunks and links each node to its longest proper suffix present in the trie via breadth-first search. Output links chain terminal states so a single linear scan over the incoming text discovers every overlapping candidate match without rescanning.
+
+Part B: Cost-Aware Dynamic Programming
+Because metadata headers and chunk references have fixed byte costs, maximizing reused payload alone can increase total disk usage through fragmentation. Modeling byte boundaries as a DAG and maintaining a monotonic deque over the bounded window finds the minimum-cost non-overlapping cover in linear time.
+
+Section 2: Threads and Synchronization
+POSIX threads within the same process share heap memory, open file descriptors, and global variables while maintaining private stacks and register sets. Mutual exclusion locks prevent concurrent data races on shared structures, while condition variables and counting semaphores coordinate producer-consumer pipelines without busy waiting.
+
+Section 4: File Systems and Durability
+Persistent storage relies on ordered writes and explicit synchronization barriers such as fsync so metadata and payload blocks reach stable storage in a recoverable sequence. Positional reads with pread allow multiple threads to read distinct offsets concurrently without contending on a shared file cursor.
+

@@ -1,0 +1,8 @@
+build/
+repository/
+results/
+*.o
+*.d
+.DS_Store
+restored_*.txt
+

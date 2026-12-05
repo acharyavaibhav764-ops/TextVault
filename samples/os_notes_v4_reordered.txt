@@ -1,0 +1,11 @@
+=== Operating Systems Course Notes (Reordered) ===
+
+Section 4: File Systems and Durability
+Persistent storage relies on ordered writes and explicit synchronization barriers such as fsync so metadata and payload blocks reach stable storage in a recoverable sequence. Positional reads with pread allow multiple threads to read distinct offsets concurrently without contending on a shared file cursor.
+
+Section 3: Virtual Memory and Paging
+Virtual memory isolates user processes by translating virtual addresses to physical frames through multi-level page tables and the translation lookaside buffer. On a page fault, the kernel loads the required page from backing storage and updates the page table entry before resuming the faulting instruction.
+
+Section 1: Processes and Scheduling
+A process is an executing instance of a program with its own virtual address space, file descriptors, and execution context. The operating system scheduler multiplexes CPU cores among ready processes using preemptive time-slicing and priority queues. Context switching saves general-purpose registers, program counter, and stack pointer into the process control block before loading the next runnable task.
+
